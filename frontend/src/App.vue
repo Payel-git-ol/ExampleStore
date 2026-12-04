@@ -27,6 +27,12 @@ function isProductInCart(productId: number) {
   return found != null
 }
 
+// Изменяем категорию без изменения URL — остаётся /
+function setActiveCategory(id: CategoryId | 'all') {
+  activeCategory.value = id
+  // НЕ меняем window.location — путь остаётся /
+}
+
 const visibleProducts = computed(() => {
   const needle = query.value.trim().toLowerCase()
 
@@ -64,7 +70,7 @@ const heading = computed(() =>
     :active-category="activeCategory"
     :cart-count="totalCount"
     @update:query="query = $event"
-    @select-category="activeCategory = $event"
+    @select-category="setActiveCategory"
     @open-cart="cartOpen = true"
   />
 
