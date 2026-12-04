@@ -114,7 +114,7 @@ const mediaStyle = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px 8px 12px;
+  padding: 12px 12px 16px;
   background: var(--surface);
   border-radius: 14px;
 }
@@ -135,6 +135,7 @@ const mediaStyle = computed(() => {
   aspect-ratio: 1 / 1;
   border-radius: 10px;
   text-decoration: none;
+  margin: 0;
 }
 
 .card__emoji {
@@ -175,6 +176,8 @@ const mediaStyle = computed(() => {
   gap: 8px;
   flex-wrap: wrap;
   text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .card__price {
@@ -207,11 +210,15 @@ const mediaStyle = computed(() => {
   color: var(--text);
   text-decoration: none;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.4em;
+  min-height: 3.6em;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .card__meta {
