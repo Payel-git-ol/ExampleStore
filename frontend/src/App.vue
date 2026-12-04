@@ -19,6 +19,12 @@ function discountOf(product: Product) {
   return product.oldPrice ? 1 - product.price / product.oldPrice : 0
 }
 
+// Check if product is in cart by ID
+function isProductInCart(productId: number) {
+  const found = lines.find((l) => l.product.id === productId)
+  return found != null
+}
+
 const visibleProducts = computed(() => {
   const needle = query.value.trim().toLowerCase()
 
@@ -77,6 +83,7 @@ const heading = computed(() =>
         v-for="product in visibleProducts"
         :key="product.id"
         :product="product"
+        :isInCart="isProductInCart(product.id)"
         @add="add"
       />
     </div>

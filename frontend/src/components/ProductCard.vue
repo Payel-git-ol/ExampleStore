@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import type { Product } from '../types/product'
-import { categoryById } from '../data/catalog'
 
-const props = defineProps<{ product: Product }>()
+const props = defineProps<{ product: Product; isInCart: boolean }>()
 const emit = defineEmits<{ add: [product: Product] }>()
 
 const formatter = new Intl.NumberFormat('ru-RU')
@@ -30,13 +29,13 @@ const discount = computed(() =>
 )
 
 const mediaStyle = computed(() => {
-  const { color } = categoryById(props.product.category)
+  const { color } = (window as any).categoryById?.(props.product.category) || {}
   return { background: `linear-gradient(150deg, ${color}12, ${color}2b)` }
 })
 </script>
 
 <template>
-  <article class="card">
+  <article :class="['card', { 'card--in-cart': props.isInCart }]">
     <div class="card__top">
       <a
         class="card__media"
@@ -52,11 +51,18 @@ const mediaStyle = computed(() => {
 
       <button
         type="button"
-        class="card__add"
+        :class="['card__add', { 'card__added': props.isInCart }]"
         aria-label="Добавить в корзину"
         @click="emit('add', product)"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg
+          v-if="!props.isInCart"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M3 4h2.4l1.2 9.3a2 2 0 0 0 2 1.7h7.7a2 2 0 0 0 2-1.6L20 7H6.2"
             stroke="currentColor"
@@ -67,6 +73,7 @@ const mediaStyle = computed(() => {
           <circle cx="10" cy="19" r="1.4" fill="currentColor" />
           <circle cx="17" cy="19" r="1.4" fill="currentColor" />
         </svg>
+        <span v-else class="card__added-icon">✓</span>
       </button>
     </div>
 
@@ -108,6 +115,11 @@ const mediaStyle = computed(() => {
 .card:hover {
   box-shadow: 0 8px 24px rgba(20, 16, 36, 0.1);
   transform: translateY(-2px);
+}
+
+.card--in-cart {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
 }
 
 .card__top {
@@ -156,6 +168,31 @@ const mediaStyle = computed(() => {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
+.card__add:hover {
+  background: var(--accent-hover);
+}
+
+.card__add:active {
+  transform: scale(0.92);
+}
+
+/* When already in cart, show checkmark instead of button */
+.card__added-icon {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+/* Hover effects */
 .card__add:hover {
   background: var(--accent-hover);
 }

@@ -37,6 +37,11 @@ const pageHeading = computed(() => {
   if (categoryId.value === 'all') return 'Все товары'
   return 'Каталог: ' + (categoryId.value || 'все')
 })
+
+// Helper: check if product is in cart
+function isProductInCart(productId: number) {
+  return (window as any).lines?.value?.some?.((l: any) => l.product.id === productId) || false
+}
 </script>
 
 <template>
@@ -55,6 +60,7 @@ const pageHeading = computed(() => {
         v-for="product in filteredProducts"
         :key="product.id"
         :product="product"
+        :isInCart="isProductInCart(product.id)"
       />
     </div>
   </main>
