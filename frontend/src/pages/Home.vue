@@ -28,7 +28,7 @@ const ugc = products.slice(0, 6).map((p) => p.image)
         </div>
       </div>
       <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-        <img :src="categories[1]?.image" alt="Hero" class="h-full w-full object-cover" />
+        <img src="/images/hero-woman.jpg" alt="Hero" class="h-full w-full object-cover" />
       </div>
     </div>
   </section>
