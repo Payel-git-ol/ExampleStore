@@ -1,7 +1,7 @@
 import type { Category, CategoryId, Product, SortKey } from '../types/product'
 
 export const categories: Category[] = [
-  { id: 'electronics', title: 'Электроника', emoji: '🎧', color: '#4169E1' },
+  { id: 'electronics', title: 'Электроника', emoji: '🎧', color: '#7A2CE0' },
   { id: 'clothing', title: 'Одежда', emoji: '👕', color: '#B93C93' },
   { id: 'home', title: 'Дом и сад', emoji: '🪴', color: '#2E8B76' },
   { id: 'appliances', title: 'Бытовая техника', emoji: '🍳', color: '#3D63C9' },

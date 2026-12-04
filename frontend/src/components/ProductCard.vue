@@ -98,10 +98,16 @@ const mediaStyle = computed(() => {
 .card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 12px 16px;
+  gap: 6px;
+  padding: 8px 8px 12px;
   background: var(--surface);
-  border-radius: 16px;
+  border-radius: 14px;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(20, 16, 36, 0.1);
+  transform: translateY(-2px);
 }
 
 .card__top {
@@ -113,12 +119,12 @@ const mediaStyle = computed(() => {
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: 10px;
   text-decoration: none;
 }
 
 .card__emoji {
-  font-size: clamp(3.2rem, 6vw, 4.4rem);
+  font-size: clamp(2.5rem, 5vw, 3.4rem);
   filter: drop-shadow(0 4px 10px rgba(20, 16, 36, 0.12));
 }
 
@@ -136,14 +142,14 @@ const mediaStyle = computed(() => {
 
 .card__add {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 8px;
+  bottom: 8px;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border: none;
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -167,20 +173,20 @@ const mediaStyle = computed(() => {
 }
 
 .card__price {
-  font-size: 1.45rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .card__old {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   color: var(--muted);
   text-decoration: line-through;
 }
 
 .card__title {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
@@ -193,11 +199,16 @@ const mediaStyle = computed(() => {
   min-height: 2.4em;
 }
 
+.card__prices:hover .card__price,
+.card__title:hover {
+  color: var(--accent);
+}
+
 .card__meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
+  gap: 6px;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -222,7 +233,7 @@ const mediaStyle = computed(() => {
 
 .card__delivery {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--accent);
 }

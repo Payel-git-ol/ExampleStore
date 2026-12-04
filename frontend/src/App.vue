@@ -4,61 +4,50 @@ import SiteHeader from './components/SiteHeader.vue'
 import SortBar from './components/SortBar.vue'
 import ProductCard from './components/ProductCard.vue'
 import CartDrawer from './components/CartDrawer.vue'
-import ProductPage from './pages/ProductPage.vue'
-import CategoryPage from './pages/CategoryPage.vue'
+import { categoryById, products } from './data/catalog'
+import type { CategoryId, Product, SortKey } from './types/product'
+import { useCart } from './composables/useCart'
 
-const params = new URLSearchParams(window.location.search)
-
-const query = ref(params.get('q') ?? '')
-// Category from URL param: 'all' or a category id string
-const categoryFromUrl = ref<string>(params.get('category') ?? 'all')
-// Keep it as string to avoid CategoryId type issues
-const activeCategory = ref<string>(categoryFromUrl.value)
-
-const sort = ref('popular')
+const query = ref('')
+const activeCategory = ref<CategoryId | 'all'>('all')
+const sort = ref<SortKey>('popular')
 const cartOpen = ref(false)
 
 const { lines, totalCount, add, decrease, remove } = useCart()
 
-/** /product/12 — без роутера, разбираем путь вручную. */
-const currentProduct = computed<Product | null>(() => {
-  const path = window.location.pathname; const match = path === '/product' || path.startsWith('/product/')
-  if (!match) return null
-  // Need to import Product type - use any for now
-  return null
-})
-
-const notFound = computed(() => window.location.pathname !== '/' && !currentProduct.value)
-
-function discountOf(product: any) {
+function discountOf(product: Product) {
   return product.oldPrice ? 1 - product.price / product.oldPrice : 0
 }
 
 const visibleProducts = computed(() => {
   const needle = query.value.trim().toLowerCase()
-  // Demo: just show all products without category filtering for now
-  const filtered = products?.filter?.((product: any) => {
+
+  const filtered = products.filter((product) => {
+    const matchesCategory =
+      activeCategory.value === 'all' || product.category === activeCategory.value
     const matchesQuery = !needle || product.title.toLowerCase().includes(needle)
-    return matchesQuery
+    return matchesCategory && matchesQuery
   })
-  return (filtered || []).sort((a: any, b: any) => b.reviews - a.reviews)
+
+  return filtered.sort((a, b) => {
+    switch (sort.value) {
+      case 'cheap':
+        return a.price - b.price
+      case 'expensive':
+        return b.price - a.price
+      case 'rating':
+        return b.rating - a.rating
+      case 'discount':
+        return discountOf(b) - discountOf(a)
+      default:
+        return b.reviews - a.reviews
+    }
+  })
 })
 
-const heading = computed(() => {
-  if (activeCategory.value === 'all') return 'Все товары'
-  return 'Каталог'
-})
-
-function selectCategory(id: string) {
-  activeCategory.value = id
-  window.location.href = id === 'all' ? '/' : `/?category=${id}`
-}
-
-function submitSearch() {
-  if (currentProduct.value) {
-    window.location.href = `/?q=${encodeURIComponent(query.value)}`
-  }
-}
+const heading = computed(() =>
+  activeCategory.value === 'all' ? 'Все товары' : categoryById(activeCategory.value).title,
+)
 </script>
 
 <template>
@@ -67,30 +56,11 @@ function submitSearch() {
     :active-category="activeCategory"
     :cart-count="totalCount"
     @update:query="query = $event"
-    @select-category="selectCategory"
-    @search="submitSearch"
+    @select-category="activeCategory = $event"
     @open-cart="cartOpen = true"
   />
 
-  <ProductPage
-    v-if="currentProduct"
-    :product="currentProduct"
-    @open-cart="cartOpen = true"
-  />
-
-  <CategoryPage
-    v-else-if="activeCategory.value !== 'all'"
-    :category-id="activeCategory.value"
-    :query="query"
-    @apply-filters="() => {}
-    />
-  
-  <main v-else-if="notFound" class="container notfound">
-    <h1>Страница не найдена</h1>
-    <p>Такого товара нет. <a href="/">Вернуться в каталог</a></p>
-  </main>
-
-  <main v-else class="container main">
+  <main class="container main">
     <div class="main__head">
       <h1 class="main__title">{{ heading }}</h1>
       <p class="main__subtitle">Демонстрационный каталог — товары появятся позже</p>
@@ -155,21 +125,7 @@ function submitSearch() {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.notfound {
-  padding: 80px 20px;
-  text-align: center;
-}
-
-.notfound h1 {
-  margin: 0 0 8px;
-  font-size: 1.5rem;
-}
-
-.notfound a {
-  color: var(--accent);
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
 }
 </style>

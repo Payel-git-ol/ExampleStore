@@ -31,6 +31,7 @@ function submitSearch() {
 
 <template>
   <header class="header">
+    <div class="header__accent"></div>
     <div class="header__top">
       <div class="header__inner container">
         <a class="logo" href="/">Example<span>Store</span></a>
@@ -132,11 +133,38 @@ function submitSearch() {
   top: 0;
   z-index: 30;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  /* Ozon-style: no bottom border, clean look */
+  border-bottom: none;
 }
 
 .header__top {
   padding: 10px 0;
+  /* Accent bar at top like Ozon */
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 4px;
+}
+
+/* Ozon-style top accent bar */
+.header__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+@media (min-width: 640px) {
+  .header__accent {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header__accent {
+    display: none;
+  }
 }
 
 .header__inner {

@@ -4,11 +4,11 @@
   --accent-soft: #eef2fe;
   --field: #f2f4f9;
 
-  --text: #101b33;
-  --muted: #5f6b85;
-  --border: #e3e7f0;
+  --text: #141024;
+  --muted: #6f6a85;
+  --border: #e6e3ef;
   --surface: #ffffff;
-  --bg: #f2f5fa;
+  --bg: #ffffff;
 
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-weight: 500;
