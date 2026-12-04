@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Product } from '../types/product'
+import { useCart } from '../composables/useCart'
 
 const props = defineProps<{ product: Product; isInCart: boolean }>()
 const emit = defineEmits<{ add: [product: Product] }>()
+
+const { lines } = useCart()
+
+const cartQty = computed(() => {
+  const line = lines.find((l) => l.product.id === props.product.id)
+  return line ? line.qty : 0
+})
 
 const formatter = new Intl.NumberFormat('ru-RU')
 
@@ -51,7 +59,7 @@ const mediaStyle = computed(() => {
       <button
         type="button"
         :class="['card__add', { 'card__added': props.isInCart }]"
-        aria-label="Добавить в корзину"
+        :aria-label="props.isInCart ? 'В корзине' : 'Добавить в корзину'"
         @click="emit('add', product)"
       >
         <svg
@@ -72,7 +80,7 @@ const mediaStyle = computed(() => {
           <circle cx="10" cy="19" r="1.4" fill="currentColor" />
           <circle cx="17" cy="19" r="1.4" fill="currentColor" />
         </svg>
-        <span v-else class="card__added-icon">✓</span>
+        <span v-else class="card__added-check">{{ cartQty }}</span>
       </button>
     </div>
 
@@ -149,20 +157,16 @@ const mediaStyle = computed(() => {
   cursor: pointer;
 }
 
-/* When already in cart, show checkmark instead of button */
-.card__added-icon {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 34px;
-  height: 34px;
-  border: 2px solid var(--accent);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-  font-size: 1.2rem;
+/* When already in cart, show count */
+.card__added-check {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Button style when in cart */
+.card__add.card__added {
+  background: #FF4500;
 }
 
 .card__prices {
