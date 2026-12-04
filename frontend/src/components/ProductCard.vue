@@ -98,10 +98,10 @@ const mediaStyle = computed(() => {
 .card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 8px 12px;
+  gap: 10px;
+  padding: 12px 12px 16px;
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .card__top {
@@ -113,12 +113,12 @@ const mediaStyle = computed(() => {
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
-  border-radius: 10px;
+  border-radius: 12px;
   text-decoration: none;
 }
 
 .card__emoji {
-  font-size: clamp(2.5rem, 5vw, 3.4rem);
+  font-size: clamp(3.2rem, 6vw, 4.4rem);
   filter: drop-shadow(0 4px 10px rgba(20, 16, 36, 0.12));
 }
 
@@ -136,14 +136,14 @@ const mediaStyle = computed(() => {
 
 .card__add {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: 10px;
+  bottom: 10px;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 38px;
+  width: 52px;
+  height: 44px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -167,20 +167,20 @@ const mediaStyle = computed(() => {
 }
 
 .card__price {
-  font-size: 1.15rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .card__old {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--muted);
   text-decoration: line-through;
 }
 
 .card__title {
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
@@ -196,8 +196,8 @@ const mediaStyle = computed(() => {
 .card__meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
+  gap: 8px;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -222,7 +222,7 @@ const mediaStyle = computed(() => {
 
 .card__delivery {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--accent);
 }
