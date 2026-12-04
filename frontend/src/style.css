@@ -1,12 +1,12 @@
 :root {
-  --accent: #7a2ce0;
-  --accent-hover: #6518c7;
-  --accent-soft: #f4eeff;
-  --field: #f2f1f7;
+  --accent: #4169e1;
+  --accent-hover: #2f55c9;
+  --accent-soft: #eef2fe;
+  --field: #f2f4f9;
 
-  --text: #141024;
-  --muted: #6f6a85;
-  --border: #e6e3ef;
+  --text: #101b33;
+  --muted: #5f6b85;
+  --border: #e3e7f0;
   --surface: #ffffff;
   --bg: #ffffff;
 

@@ -324,7 +324,7 @@ function buyNow() {
 }
 
 .buy__now:hover {
-  background: #e9dcff;
+  background: #dfe7fd;
 }
 
 .delivery {
