@@ -178,7 +178,7 @@ const mediaStyle = computed(() => {
 }
 
 .card__price {
-  font-size: 1.15rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -189,13 +189,13 @@ const mediaStyle = computed(() => {
 }
 
 .card__old {
-  font-size: 0.8rem;
+  font-size: 1rem;
   color: var(--muted);
   text-decoration: line-through;
 }
 
 .card__discount-pct {
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #FF4500;
 }
