@@ -44,7 +44,7 @@ const navLinks = [
     <button class="md:hidden" @click="mobileOpen = !mobileOpen" aria-label="Menu">
       <component :is="mobileOpen ? X : Menu" :size="20" />
     </button>
-    <RouterLink to="/" class="font-heading text-xl font-bold tracking-tight">Ember</RouterLink>
+    <RouterLink to="/" class="font-heading text-xl font-bold tracking-tight">ExampleMarket</RouterLink>
     <nav class="hidden md:flex items-center gap-6 ml-6">
       <RouterLink v-for="link in navLinks" :key="link.to" :to="link.to"
         class="text-sm font-medium hover:text-primary transition-colors"

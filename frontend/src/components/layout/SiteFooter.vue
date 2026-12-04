@@ -9,7 +9,7 @@ function go(path: string) { router.push(path) }
     <div class="container mx-auto px-4 py-12">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
         <div>
-          <h3 class="font-heading font-bold mb-3">Ember</h3>
+          <h3 class="font-heading font-bold mb-3">ExampleMarket</h3>
           <p class="text-sm text-muted-foreground">Fashion & lifestyle storefront.</p>
         </div>
         <div>
@@ -34,7 +34,7 @@ function go(path: string) { router.push(path) }
         </div>
       </div>
       <div class="mt-8 pt-6 border-t border-border text-center text-xs text-muted-foreground">
-        © 2026 Ember. All rights reserved.
+        © 2026 ExampleMarket. All rights reserved.
       </div>
     </div>
   </footer>
