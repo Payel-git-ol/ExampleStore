@@ -132,38 +132,49 @@ function submitSearch() {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--surface);
-  /* Ozon-style: no bottom border, clean look */
-  border-bottom: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .header__top {
   padding: 10px 0;
-  /* Accent bar at top like Ozon */
-  border-bottom: 2px solid var(--accent);
-  margin-bottom: 4px;
 }
 
-/* Ozon-style top accent bar */
-.header__accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--accent);
-  opacity: 0.9;
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
 }
 
-@media (min-width: 640px) {
-  .header__accent {
-    display: block;
+@media (max-width: 900px) {
+  .header__inner {
+    gap: 10px;
   }
 }
 
 @media (max-width: 640px) {
-  .header__accent {
-    display: none;
+  .header__inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .header__catalog {
+    order: 1;
+  }
+
+  .header__actions {
+    order: 2;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
   }
 }
 

@@ -2,13 +2,13 @@
   --accent: #4169e1;
   --accent-hover: #2f55c9;
   --accent-soft: #eef2fe;
-  --field: #f2f4f9;
+  --field: #f5f7f9;
 
-  --text: #141024;
-  --muted: #6f6a85;
-  --border: #e6e3ef;
+  --text: #101b33;
+  --muted: #5f6b85;
+  --border: #d1d4dc;
   --surface: #ffffff;
-  --bg: #ffffff;
+  --bg: #f9fafb;
 
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-weight: 500;
