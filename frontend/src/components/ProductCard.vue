@@ -46,7 +46,6 @@ const mediaStyle = computed(() => {
         :style="mediaStyle"
       >
         <span class="card__emoji" aria-hidden="true">{{ product.emoji }}</span>
-        <span v-if="discount" class="card__discount">−{{ discount }}%</span>
       </a>
 
       <button
@@ -78,8 +77,9 @@ const mediaStyle = computed(() => {
     </div>
 
     <a class="card__prices" :href="href" target="_blank" rel="noopener">
-      <span class="card__price">{{ formatPrice(product.price) }}</span>
+      <span class="card__price card__price--discount">{{ formatPrice(product.price) }}</span>
       <span v-if="product.oldPrice" class="card__old">{{ formatPrice(product.oldPrice) }}</span>
+      <span v-if="discount" class="card__discount-pct">−{{ discount }}%</span>
     </a>
 
     <a class="card__title" :href="href" target="_blank" rel="noopener">{{ product.title }}</a>
@@ -134,18 +134,6 @@ const mediaStyle = computed(() => {
   filter: drop-shadow(0 4px 10px rgba(20, 16, 36, 0.12));
 }
 
-.card__discount {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
 .card__add {
   position: absolute;
   right: 8px;
@@ -192,10 +180,20 @@ const mediaStyle = computed(() => {
   color: var(--text);
 }
 
+.card__price--discount {
+  color: #FF4500;
+}
+
 .card__old {
   font-size: 0.8rem;
   color: var(--muted);
   text-decoration: line-through;
+}
+
+.card__discount-pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FF4500;
 }
 
 .card__title {
