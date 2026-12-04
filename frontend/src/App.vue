@@ -4,18 +4,34 @@ import SiteHeader from './components/SiteHeader.vue'
 import SortBar from './components/SortBar.vue'
 import ProductCard from './components/ProductCard.vue'
 import CartDrawer from './components/CartDrawer.vue'
-import { categoryById, products } from './data/catalog'
+import ProductPage from './pages/ProductPage.vue'
+import { categories, categoryById, products } from './data/catalog'
 import type { CategoryId, Product, SortKey } from './types/product'
 import { useCart } from './composables/useCart'
 
-const query = ref('')
-const activeCategory = ref<CategoryId | 'all'>('all')
+const params = new URLSearchParams(window.location.search)
+
+const query = ref(params.get('q') ?? '')
+const activeCategory = ref<CategoryId | 'all'>(
+  categories.some((category) => category.id === params.get('category'))
+    ? (params.get('category') as CategoryId)
+    : 'all',
+)
 const sort = ref<SortKey>('popular')
 const cartOpen = ref(false)
-const searchOpen = ref(false)
-const searchQuery = ref('')
 
 const { lines, totalCount, add, decrease, remove } = useCart()
+
+/** /product/12 — без роутера, разбираем путь вручную. */
+const currentProduct = computed<Product | null>(() => {
+  const match = window.location.pathname.match(/^\/product\/(\d+)\/?$/)
+
+  if (!match) return null
+
+  return products.find((product) => product.id === Number(match[1])) ?? null
+})
+
+const notFound = computed(() => window.location.pathname !== '/' && !currentProduct.value)
 
 function discountOf(product: Product) {
   return product.oldPrice ? 1 - product.price / product.oldPrice : 0
@@ -27,10 +43,22 @@ function isProductInCart(productId: number) {
   return found != null
 }
 
-// Изменяем категорию без изменения URL — остаётся /
-function setActiveCategory(id: CategoryId | 'all') {
+function selectCategory(id: CategoryId | 'all') {
+  if (currentProduct.value) {
+    window.location.href = id === 'all' ? '/' : `/?category=${id}`
+    return
+  }
+
+  // На главной — меняем состояние без изменения URL
   activeCategory.value = id
-  // НЕ меняем window.location — путь остаётся /
+}
+
+function submitSearch() {
+  if (currentProduct.value) {
+    window.location.href = `/?q=${encodeURIComponent(query.value)}`
+    return
+  }
+  // На главной — фильтруем на лету
 }
 
 const visibleProducts = computed(() => {
@@ -70,11 +98,23 @@ const heading = computed(() =>
     :active-category="activeCategory"
     :cart-count="totalCount"
     @update:query="query = $event"
-    @select-category="setActiveCategory"
+    @select-category="selectCategory"
+    @search="submitSearch"
     @open-cart="cartOpen = true"
   />
 
-  <main class="container main">
+  <ProductPage
+    v-if="currentProduct"
+    :product="currentProduct"
+    @open-cart="cartOpen = true"
+  />
+
+  <main v-else-if="notFound" class="container notfound">
+    <h1>Страница не найдена</h1>
+    <p>Такого товара нет. <a href="/">Вернуться в каталог</a></p>
+  </main>
+
+  <main v-else class="container main">
     <div class="main__head">
       <h1 class="main__title">{{ heading }}</h1>
       <p class="main__subtitle">Демонстрационный каталог — товары появятся позже</p>
@@ -96,12 +136,6 @@ const heading = computed(() =>
       />
     </div>
   </main>
-
-  <SearchPage
-    v-if="searchOpen"
-    :query="searchQuery"
-    @close="searchOpen = false"
-  />
 
   <CartDrawer
     :open="cartOpen"
@@ -153,5 +187,19 @@ const heading = computed(() =>
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
+}
+
+.notfound {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.notfound h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.notfound a {
+  color: var(--accent);
 }
 </style>
