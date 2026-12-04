@@ -228,6 +228,8 @@ const mediaStyle = computed(() => {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--muted);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .card__rating {
