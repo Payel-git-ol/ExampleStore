@@ -1,12 +1,34 @@
-/** Типы, общие с бэкендом (см. backend/app/schemas.py). */
+/** Типы каталога макета (бэкенд-контракт появится позже). */
+
+export type CategoryId =
+  | 'electronics'
+  | 'clothing'
+  | 'home'
+  | 'appliances'
+  | 'kids'
+  | 'food'
+  | 'sport'
+  | 'beauty'
+
+export interface Category {
+  id: CategoryId
+  title: string
+  emoji: string
+  /** Базовый цвет для бейджей и подложек карточек */
+  color: string
+}
 
 export interface Product {
   id: number
-  slug: string
   title: string
-  description: string
+  category: CategoryId
   price: number
-  currency: string
-  image_url: string | null
-  in_stock: boolean
+  oldPrice?: number
+  rating: number
+  reviews: number
+  emoji: string
+  /** «Завтра», «5 декабря» — строка доставки в карточке */
+  delivery: string
 }
+
+export type SortKey = 'popular' | 'cheap' | 'expensive' | 'rating' | 'discount'

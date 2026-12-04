@@ -1,70 +1,131 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { fetchProducts } from './api/client'
-import type { Product } from './types/product'
+import { computed, ref } from 'vue'
+import SiteHeader from './components/SiteHeader.vue'
+import SortBar from './components/SortBar.vue'
+import ProductCard from './components/ProductCard.vue'
+import CartDrawer from './components/CartDrawer.vue'
+import { categoryById, products } from './data/catalog'
+import type { CategoryId, Product, SortKey } from './types/product'
+import { useCart } from './composables/useCart'
 
-const products = ref<Product[]>([])
-const loading = ref(true)
-const error = ref<string | null>(null)
+const query = ref('')
+const activeCategory = ref<CategoryId | 'all'>('all')
+const sort = ref<SortKey>('popular')
+const cartOpen = ref(false)
 
-function formatPrice(product: Product) {
-  return new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: product.currency,
-    maximumFractionDigits: 0,
-  }).format(product.price)
+const { lines, totalCount, add, decrease, remove } = useCart()
+
+function discountOf(product: Product) {
+  return product.oldPrice ? 1 - product.price / product.oldPrice : 0
 }
 
-onMounted(async () => {
-  try {
-    products.value = await fetchProducts()
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Не удалось загрузить товары'
-  } finally {
-    loading.value = false
-  }
+const visibleProducts = computed(() => {
+  const needle = query.value.trim().toLowerCase()
+
+  const filtered = products.filter((product) => {
+    const matchesCategory =
+      activeCategory.value === 'all' || product.category === activeCategory.value
+    const matchesQuery = !needle || product.title.toLowerCase().includes(needle)
+    return matchesCategory && matchesQuery
+  })
+
+  return filtered.sort((a, b) => {
+    switch (sort.value) {
+      case 'cheap':
+        return a.price - b.price
+      case 'expensive':
+        return b.price - a.price
+      case 'rating':
+        return b.rating - a.rating
+      case 'discount':
+        return discountOf(b) - discountOf(a)
+      default:
+        return b.reviews - a.reviews
+    }
+  })
 })
+
+const heading = computed(() =>
+  activeCategory.value === 'all' ? 'Все товары' : categoryById(activeCategory.value).title,
+)
 </script>
 
 <template>
-  <div class="page">
-    <header class="header">
-      <span class="logo">ExampleStore</span>
-      <span class="tagline">заготовка витрины</span>
-    </header>
+  <SiteHeader
+    :query="query"
+    :active-category="activeCategory"
+    :cart-count="totalCount"
+    @update:query="query = $event"
+    @select-category="activeCategory = $event"
+    @open-cart="cartOpen = true"
+  />
 
-    <main class="content">
-      <h1>Каталог</h1>
-      <p class="lead">
-        Это стартовая страница: товары приходят из FastAPI
-        (<code>/api/products</code>). Реальные товары появятся позже.
-      </p>
+  <main class="container main">
+    <div class="main__head">
+      <h1 class="main__title">{{ heading }}</h1>
+      <p class="main__subtitle">Демонстрационный каталог — товары появятся позже</p>
+    </div>
 
-      <p v-if="loading" class="state">Загружаем товары…</p>
+    <SortBar :sort="sort" :count="visibleProducts.length" @update:sort="sort = $event" />
 
-      <p v-else-if="error" class="state state--error">
-        {{ error }}
-        <br />
-        <small>Проверьте, что бэкенд запущен на http://127.0.0.1:8000</small>
-      </p>
+    <p v-if="!visibleProducts.length" class="main__empty">
+      Ничего не нашлось. Попробуйте другой запрос или категорию.
+    </p>
 
-      <ul v-else class="grid">
-        <li v-for="product in products" :key="product.id" class="card">
-          <div class="card__image" aria-hidden="true">
-            {{ product.title.charAt(0) }}
-          </div>
-          <h2 class="card__title">{{ product.title }}</h2>
-          <p class="card__description">{{ product.description }}</p>
-          <div class="card__footer">
-            <span class="card__price">{{ formatPrice(product) }}</span>
-            <span v-if="!product.in_stock" class="card__badge">Нет в наличии</span>
-          </div>
-        </li>
-      </ul>
-    </main>
+    <div v-else class="grid">
+      <ProductCard
+        v-for="product in visibleProducts"
+        :key="product.id"
+        :product="product"
+        @add="add"
+      />
+    </div>
+  </main>
 
-    <footer class="footer">
-      <span>© {{ new Date().getFullYear() }} ExampleStore</span>
-    </footer>
-  </div>
+  <CartDrawer
+    :open="cartOpen"
+    :lines="lines"
+    @close="cartOpen = false"
+    @increase="add"
+    @decrease="decrease"
+    @remove="remove"
+  />
 </template>
+
+<style scoped>
+.main {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.main__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.main__title {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.main__subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.main__empty {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+</style>
