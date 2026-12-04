@@ -12,6 +12,8 @@ const query = ref('')
 const activeCategory = ref<CategoryId | 'all'>('all')
 const sort = ref<SortKey>('popular')
 const cartOpen = ref(false)
+const searchOpen = ref(false)
+const searchQuery = ref('')
 
 const { lines, totalCount, add, decrease, remove } = useCart()
 
@@ -89,6 +91,12 @@ const heading = computed(() =>
     </div>
   </main>
 
+  <SearchPage
+    v-if="searchOpen"
+    :query="searchQuery"
+    @close="searchOpen = false"
+  />
+
   <CartDrawer
     :open="cartOpen"
     :lines="lines"
@@ -137,7 +145,7 @@ const heading = computed(() =>
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
 }
 </style>
