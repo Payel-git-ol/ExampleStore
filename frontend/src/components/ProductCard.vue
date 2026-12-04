@@ -140,10 +140,10 @@ const mediaStyle = computed(() => {
   bottom: 8px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 38px;
   border: none;
-  border-radius: 50%;
+  border-radius: 10px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
