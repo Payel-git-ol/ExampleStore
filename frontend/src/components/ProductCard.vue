@@ -193,7 +193,7 @@ const mediaStyle = computed(() => {
 
 .card__old {
   font-size: 1rem;
-  color: var(--muted);
+  color: var(--text);
   text-decoration: line-through;
 }
 
