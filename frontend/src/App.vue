@@ -90,6 +90,11 @@ const heading = computed(() =>
     @decrease="decrease"
     @remove="remove"
   />
+
+  <CartPage
+    v-if="cartOpen"
+    @close="cartOpen = false"
+  />
 </template>
 
 <style scoped>
