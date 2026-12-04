@@ -109,12 +109,6 @@ const mediaStyle = computed(() => {
   padding: 8px 8px 12px;
   background: var(--surface);
   border-radius: 14px;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.card:hover {
-  box-shadow: 0 8px 24px rgba(20, 16, 36, 0.1);
-  transform: translateY(-2px);
 }
 
 .card--in-cart {
@@ -165,15 +159,6 @@ const mediaStyle = computed(() => {
   background: var(--accent);
   color: #fff;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
-}
-
-.card__add:hover {
-  background: var(--accent-hover);
-}
-
-.card__add:active {
-  transform: scale(0.92);
 }
 
 /* When already in cart, show checkmark instead of button */
@@ -190,15 +175,6 @@ const mediaStyle = computed(() => {
   justify-content: center;
   color: var(--accent);
   font-size: 1.2rem;
-}
-
-/* Hover effects */
-.card__add:hover {
-  background: var(--accent-hover);
-}
-
-.card__add:active {
-  transform: scale(0.92);
 }
 
 .card__prices {
@@ -234,11 +210,6 @@ const mediaStyle = computed(() => {
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.4em;
-}
-
-.card__prices:hover .card__price,
-.card__title:hover {
-  color: var(--accent);
 }
 
 .card__meta {
