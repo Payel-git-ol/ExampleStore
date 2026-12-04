@@ -143,7 +143,7 @@ const mediaStyle = computed(() => {
   width: 34px;
   height: 34px;
   border: none;
-  border-radius: 50%;
+  border-radius: 8px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -157,7 +157,7 @@ const mediaStyle = computed(() => {
   width: 34px;
   height: 34px;
   border: 2px solid var(--accent);
-  border-radius: 50%;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
